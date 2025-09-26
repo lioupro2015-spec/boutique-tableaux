@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📦 Passer la commande</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="panier.html">Mon Panier</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Formulaire de commande</h2>
+    <form id="formCommande">
+      <label>Nom complet :</label><br>
+      <input type="text" id="nom" required><br><br>
+
+      <label>Téléphone :</label><br>
+      <input type="tel" id="tel" required><br><br>
+
+      <label>Adresse :</label><br>
+      <textarea id="adresse" required></textarea><br><br>
+
+      <label>Méthode de paiement :</label><br>
+      <select id="paiement" required>
+        <option value="">--Choisir--</option>
+        <option value="wave">Wave</option>
+        <option value="orangeMoney">Orange Money</option>
+      </select><br><br>
+
+      <button type="submit">Confirmer la commande</button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("formCommande");
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nom = document.getElementById("nom").value;
+      const tel = document.getElementById("tel").value;
+      const adresse = document.getElementById("adresse").value;
+      const paiement = document.getElementById("paiement").value;
+      const panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+      if(panier.length === 0){
+        alert("Votre panier est vide !");
+        return;
+      }
+
+      // Ici on afficherait un QR code ou un lien vers Wave / Orange Money
+      alert(`Commande confirmée pour ${nom}.\nTotal : ${panier.reduce((acc, p) => acc + p.prix, 0)} CFA\nPaiement : ${paiement}`);
+
+      // On vide le panier
+      localStorage.removeItem("panier");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

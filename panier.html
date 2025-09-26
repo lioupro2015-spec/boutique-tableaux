@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 Mon Panier</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="panier.html">Mon Panier</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Produits dans votre panier</h2>
+    <div id="liste-panier"></div>
+    <h3 id="total"></h3>
+    <button id="commanderBtn">Passer la commande</button>
+  </main>
+
+  <script>
+    let panier = JSON.parse(localStorage.getItem("panier")) || [];
+    const listePanier = document.getElementById("liste-panier");
+    const totalEl = document.getElementById("total");
+
+    function afficherPanier() {
+      listePanier.innerHTML = "";
+      let total = 0;
+      panier.forEach((produit, index) => {
+        total += produit.prix;
+        listePanier.innerHTML += `
+          <div>
+            ${produit.nom} - ${produit.prix} CFA 
+            <button onclick="supprimerProduit(${index})">Supprimer</button>
+          </div>
+        `;
+      });
+      totalEl.textContent = "Total : " + total + " CFA";
+    }
+
+    function supprimerProduit(index) {
+      panier.splice(index, 1);
+      localStorage.setItem("panier", JSON.stringify(panier));
+      afficherPanier();
+    }
+
+    document.getElementById("commanderBtn").addEventListener("click", () => {
+      window.location.href = "commande.html";
+    });
+
+    afficherPanier();
+  </script>
+</body>
+</html>
